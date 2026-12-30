@@ -63,6 +63,13 @@
       "title": "Add a tool",
       "when": "You started using a new app (platform, calendar, news) and want the assistant to use it.",
       "text": "Run the ADD_TOOL flow from CLAUDE.md for: <the app I use>.\nCheck whether Claude has a connector for it, and if not, the best second option\n(an export, a calendar file, or web search). Show me the options with links, let me pick,\nthen walk me through it one step at a time and update config/profile.json."
+    },
+    {
+      "id": "learn",
+      "file": "10-teach-me.md",
+      "title": "Teach me",
+      "when": "Any quiet moment outside your trading hours, 10 to 15 minutes.",
+      "text": "Run the LEARN flow from CLAUDE.md. Teach me: <what I want to learn>.\nIf I left that blank, suggest three topics from my own rules and numbers and let me pick.\nAsk me one question at a time, and save where I got to so we can carry on next time."
     }
   ]
 }

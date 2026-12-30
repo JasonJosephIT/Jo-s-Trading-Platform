@@ -1,7 +1,7 @@
 // Every page of the setup flow. Each page is one screen, like an iPhone app's onboarding.
 import * as React from 'react'
 import {
-  BarChart3, BookOpen, Briefcase, CalendarDays, Check, CircleHelp, Clock, Cloud, Coffee, Compass, Download, FolderOpen,
+  BarChart3, BookOpen, Briefcase, CalendarDays, Check, CircleHelp, Clock, Cloud, Coffee, Compass, Download, FolderOpen, GraduationCap,
   LineChart, Moon, Newspaper, NotebookPen, Power, Search, ShieldCheck, Sparkles, Sunrise, Target, Wand2,
 } from 'lucide-react'
 import promptsJson from '@prompts/prompts.json'
@@ -692,6 +692,7 @@ export function Rhythm({ a }: P) {
     { icon: <NotebookPen />, when: 'After the close', what: 'Journal in Notion as usual. Or talk it through with Claude.', prompt: prompts['log-day'] },
     { icon: <CalendarDays />, when: 'Weekend', what: 'Your weekly review appears by itself.', prompt: null },
     { icon: <CircleHelp />, when: 'Any time', what: 'Ask anything about your own trading.', prompt: prompts.ask },
+    { icon: <GraduationCap />, when: 'A quiet 15 minutes', what: 'Get better at your own rules, risk and numbers. Claude teaches by asking, one question at a time.', prompt: prompts.learn },
     { icon: <Compass />, when: 'New app?', what: 'Started using another platform or calendar? Claude finds the best way to connect it.', prompt: prompts['add-tool'] },
   ]
   return (

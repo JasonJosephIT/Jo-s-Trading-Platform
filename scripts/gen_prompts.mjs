@@ -26,7 +26,7 @@ for (const p of prompts) {
   // Claude Code slash command: /<id>. Placeholders like <my question> become $ARGUMENTS.
   const forCommand = p.text
     .replace('{{ANSWERS}}', 'My setup page answers (if any): $ARGUMENTS\nIf there are none, follow "Setup without the wizard" in CLAUDE.md.')
-    .replace(/<(my question|what I see|the app I use)>/, '$ARGUMENTS')
+    .replace(/<(my question|what I see|the app I use|what I want to learn)>/, '$ARGUMENTS')
   put(join(root, '.claude/commands', `${p.id}.md`), `---\ndescription: ${p.title}. ${p.when.replace(/\n/g, ' ')}\n---\n\n${forCommand}\n`)
 }
 

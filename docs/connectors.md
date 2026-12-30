@@ -92,6 +92,16 @@ The assistant only ever uses read tools, whatever a connector offers.
 | Slack | Claude directory connector | [Slack](https://claude.com/marketplace/connectors/slack) | — | Checked |
 | Discord | Second option | — | — | Unconfirmed |
 
+## Learning and research tools
+
+| Tool | What it is | Here |
+|---|---|---|
+| [Socratic tutor (Jane Street)](https://github.com/janestreet/agent_skills) | A tutor that teaches by asking one question at a time and only moves on once you've shown you understand. | **Built in.** Say "teach me" or use the Teach me prompt (LEARN flow). MIT licence. Copied unchanged from commit 45a7e47 into .claude/skills/socratic-tutor/. |
+| [Python Training (JPMorgan)](https://github.com/jpmorganchase/python-training) | An introduction to working with numbers and charts in Python, written for JPMorgan's analysts and traders. | **Optional.** Only if she wants to learn to code. Nothing here needs it. Has a link that opens it in the browser (Binder; launch not tested). Designed to be taught in person. One notebook uses Alpha Vantage and only has IBM data without a free key. |
+| [Qlib (Microsoft)](https://github.com/microsoft/qlib) | A developer platform for building and backtesting stock-picking models. | **Not connected.** It produces trade signals, which this assistant never gives. Needs Python skills. Its README says the official dataset is temporarily disabled. |
+| [RD-Agent (Microsoft)](https://github.com/microsoft/RD-Agent) | An AI that comes up with trading-model ideas, writes the code and backtests them. | **Not connected.** It produces trade signals, and it doesn't run on a Mac (Linux only). Most uses need Docker and an LLM API key. The paper's "up to 2X" annualized return is against classical factor libraries, in backtests, not live trading. The README says it is not ready to use for financial investment or advice. |
+| [GS Quant (Goldman Sachs)](https://github.com/goldmansachs/gs-quant) | A Python toolkit for pricing derivatives and building trading strategies. | **Not connected.** Its data needs a login only Goldman's institutional clients get. The toolkit itself installs free (Python 3.10+). |
+
 ## Second options
 
 - **Platform with no connector:** export your trade history as CSV into `inbox/`. Claude maps the columns once (with a 5-row preview you confirm) and remembers them.

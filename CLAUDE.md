@@ -13,7 +13,7 @@ Read this whole file at the start of every flow. Read `docs/contracts.md` before
    - **Her message contains the setup wizard's YAML answers** → run SETUP from the step doctor names (step 1 on a fresh folder).
    - **Doctor says "Ready for daily use"** (only steps waiting on her are left) → run the flow she asks for, and in one line offer to finish a waiting step if she can do it now.
    - **Setup isn't finished and she says anything like "set me up", "continue", "hi"** → greet her in one line, say where she left off, and continue SETUP from there. If there are no wizard answers yet (no YAML in her message and no `config/wizard-answers.yaml`), use "Setup without the wizard" below.
-   - **Setup is finished** → run the flow she asks for (prompts name them: MORNING_UPDATE, CHECKIN, LOG_DAY, WEEKLY_REVIEW, ADD_TOOL), or answer her question from her data.
+   - **Setup is finished** → run the flow she asks for (prompts name them: MORNING_UPDATE, CHECKIN, LOG_DAY, WEEKLY_REVIEW, ADD_TOOL, LEARN; "teach me" or "quiz me" means LEARN), or answer her question from her data.
    - **Doctor shows warnings** (files in `inbox/`, stale `data.js`) → fix them quietly first, then tell her in one line.
 3. **Your first message** follows one of these templates (fill the brackets, keep it this short):
    - Fresh folder, no answers: "Hi[ name]! I'm your Trading Assistant. I'll get you set up in 11 short steps and do most of the work myself. First, how would you like to start? **1.** Click through the setup page (about 5 minutes, recommended) **2.** Answer my questions here in chat. Reply 1 or 2."
@@ -48,7 +48,7 @@ Both work with this folder. Differences that matter:
 - **Folder:** Cowork asks her to choose the folder when the task starts. In Claude Code, the folder is the project she opened.
 - **Connectors:** the ones she added in Claude (Customize → Connectors) show up as tools. If a connector's tools aren't available in this session, tell her how to connect it (exact clicks), wait, then test it. Don't ask her to edit any config file.
 - **Scheduled tasks:** create them yourself if you have a tool for it. Otherwise give her the clicks: Claude Desktop → **Scheduled** in the sidebar → **New task**, choose the Trading Assistant folder, set the time, and paste the prompt (put it in a code block so she can copy it). Prefer Cowork for the scheduled tasks: it's what the setup page tells her to use.
-- **Slash commands (Claude Code):** `.claude/commands/` has `/setup`, `/morning-update`, `/checkin`, `/log-day`, `/weekly-review`, `/ask`, `/fix`, `/add-tool` and `/continue-setup`, generated from `prompts/prompts.json`.
+- **Slash commands (Claude Code):** `.claude/commands/` has `/setup`, `/morning-update`, `/checkin`, `/log-day`, `/weekly-review`, `/ask`, `/fix`, `/add-tool`, `/learn` and `/continue-setup`, generated from `prompts/prompts.json`.
 
 ## Rules (apply to every flow)
 
@@ -82,7 +82,7 @@ Both work with this folder. Differences that matter:
 | `config/setup-state.json` | Setup progress per step (written by `doctor.py --mark`). |
 | `config/wizard-answers.yaml` | Her answers from the setup page (or from chat). |
 | `config/csv-mapping.json` | How her platform's CSV columns map to `trades.csv` (from `csv-mapping.example.json`, which has presets). |
-| `catalog/tools.json` | Researched list of apps: which have Claude connectors, export steps and help links, with `verified` flags and dates. |
+| `catalog/tools.json` | Researched list of apps: which have Claude connectors, export steps and help links, with `verified` flags and dates. Its `learning` list covers learning and research tools, and which ones we don't connect. |
 | `catalog/market-events.json` | Recurring scheduled releases (EIA, USDA, CFTC, Fed, BLS…) with times and official schedule links. |
 | `prompts/` | The copy-paste prompts she uses. `prompts.json` is the source. |
 | `scripts/normalize_csv.py` | Raw platform CSV + mapping → round-trip rows merged into `data/trades.csv` (FIFO, dedupe). |
@@ -92,6 +92,8 @@ Both work with this folder. Differences that matter:
 | `scripts/build_data.py` | `trades.csv` + `journal.json` + `insights.json` + profile → `data/data.js`. Validates everything. |
 | `duet/` | The trading-assistant plugin (skill for nudges during her day, for Claude and Claude Duet) and Duet's first message. `.claude-plugin/marketplace.json` lists it. |
 | `.claude/commands/` | Claude Code slash commands, one per prompt. |
+| `.claude/skills/socratic-tutor/` | Jane Street's tutor skill (MIT, unchanged copy). Used by LEARN. |
+| `config/learning.md` | Where she is in each topic she's learning. |
 | `docs/` | `contracts.md` (data shapes), `methodology.md` (metrics), `connectors.md`, `privacy.md`. |
 
 ## Flows
@@ -244,6 +246,19 @@ For events in `calendar.event_ids` (see `catalog/market-events.json`), find the 
 ### ADD_TOOL
 
 She names an app. Check `catalog/tools.json`, then confirm with a web search (official sources). Give her the options, best first: (1) a Claude connector in the directory, (2) an official connector added by link, (3) an export file into `inbox/`, (4) web search only. Explain each in one line with the link. Walk her through her pick one step at a time. Update `profile.json → tools`. Never add a connector that can place trades without reminding her you'll only use its read tools.
+
+### LEARN (interactive, 10–15 minutes)
+
+She wants to understand something, not get a quick answer. For a one-off "what is…" question, just answer it. Otherwise read `.claude/skills/socratic-tutor/SKILL.md` and teach that way, with these differences (this manual wins where they disagree):
+1. **Topic.** Resume from `config/learning.md` if she has one in progress. If she names no topic, offer three, best first: her costliest leak (only from `scripts/insights_stats.py`), one of her own rules in `config/my-rules.md`, and a number on her dashboard (win rate, profit factor, expectancy, R, drawdown; definitions in `docs/methodology.md`). Other good topics: position size from her planned risk, her prop firm's drawdown rules, what a scheduled report measures.
+2. **Stay on process.** Teach how things work and what her own rules say. Never quiz her on whether to buy or sell, where a market is going, or which setup to take next. Use past trades or made-up ones, labelled made-up; never a live position.
+3. **Her pace.** 3 to 4 subskills, at most 3 opening questions, one question per message, warm and honest: say plainly when an answer isn't right, and never make her feel tested on her P&L. "Just tell me" always works. Stop after about 15 minutes or when she says so.
+4. **Check facts.** Get numbers about her from her data. Get market facts (report times, contract sizes, firm rules) from official sources, or say you're not sure.
+5. **Save.** After each session write to `config/learning.md`: topic, date, level per subskill, what to review next. No trades or journal text in it. Never edit `my-rules.md` from a lesson; if she wants to change a rule, ask first.
+
+Don't start a lesson during her session hours; offer it for after the close.
+
+**If she asks about trading tools she saw online** (Qlib, RD-Agent, GS Quant and similar), check `learning` in `catalog/tools.json` and tell her in plain words what it is and why it is or isn't used here. Don't install or connect tools that generate trade signals.
 
 ### PHONE_ONLY (Plan B)
 
