@@ -138,6 +138,10 @@ _Avoid_: Survey, questionnaire
 The Saturday flow that scores the week and may suggest one dashboard layout change.
 _Avoid_: Weekly report
 
+**Lesson**:
+A short tutoring session where Claude teaches by asking about her own rules, risk or numbers, never about what to trade.
+_Avoid_: Course, training, test
+
 **Duet plugin**:
 The optional trading-assistant plugin that gives nudges during her trading day, read-only.
 _Avoid_: Extension, add-on

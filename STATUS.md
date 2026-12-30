@@ -2,7 +2,7 @@
 status: active
 progress: v1 published and blind-tested twice; setup link sent to Jo, waiting on her
 next_date: 2026-11-20
-updated: 2026-11-22
+updated: 2026-12-30
 ---
 
 # Trading Assistant status
@@ -21,6 +21,7 @@ updated: 2026-11-22
 4. Test the Notion journal flow against her real journal shape (this build was dry-run on synthetic data only; the session's Notion connector could only view pages).
 
 ## Decisions
+- 2026-12-30 — Reviewed five free tools from an Instagram reel (nick_saraev) at their official repos. Added one: Jane Street's Socratic tutor (MIT, commit 45a7e47, unchanged) as the LEARN flow, `/learn` and a "Teach me" prompt, kept to her own rules, risk and numbers. JPMorgan's Python course is listed as optional. Qlib and RD-Agent (they generate trade signals; RD-Agent is Linux-only) and GS Quant (institutional login) are listed as not connected, with reasons, in `catalog/tools.json` → `learning`.
 - 2026-11-22: Consolidation pass: merged 2 finished branches into main, saved uncommitted work on wip/*-2026-11-22 branches, refreshed the code graph and added/migrated GLOSSARY.md.
 - 2026-11-18 — Third dashboard critique (28/40, blocked) polished: light-mode gain green is now `#0b7a57` (4.7:1 on panels; was 3.8:1), KPI values wrap instead of clipping ("$177 / $1…" at 320px), phone selects/search/"Leave demo" are 44px tall, and the stray "·" in the Net P&L tile is gone.
 - 2026-11-18 — Dashboard order: verse and quote, then key numbers and charts (the stars), then Today's brief, then the trade log. The brief has a gold halo and metal heading, and a "Today's brief ↓" chip in the header jumps to it. Her profile can reorder rows with `panel_order` (rows keep their pairs; the DOM moves too, so reading order matches).

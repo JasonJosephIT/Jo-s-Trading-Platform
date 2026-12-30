@@ -37,7 +37,7 @@ Generated from \`catalog/tools.json\` (checked ${tools.verified_on}). Edit the c
 - **Keep it running:** ${esc(tools.claude.keep_awake_setting)}
 - **Turning off individual tools:** ${esc(tools.claude.per_tool_toggles)}
 
-The coach only ever uses read tools, whatever a connector offers.
+The assistant only ever uses read tools, whatever a connector offers.
 `
 
 for (const [title, cats] of groups) {
@@ -47,6 +47,12 @@ for (const [title, cats] of groups) {
   for (const t of rows) {
     md += `| ${esc(t.name)} | ${fit(t)} | ${link(t.connector?.url, t.connector?.name ? esc(t.connector.name) : 'page')} | ${link(t.export?.help_url, 'how to export')} | ${t.verified ? 'Checked' : 'Unconfirmed'} |\n`
   }
+}
+
+const use = { built_in: 'Built in', optional: 'Optional', not_connected: 'Not connected' }
+md += `\n## Learning and research tools\n\n| Tool | What it is | Here |\n|---|---|---|\n`
+for (const t of tools.learning) {
+  md += `| ${link(t.url, `${esc(t.name)} (${esc(t.maker)})`)} | ${esc(t.what)} | **${use[t.use]}.** ${esc(t.fit)} ${esc(t.notes)} |\n`
 }
 
 md += `\n## Second options\n

@@ -35,6 +35,7 @@ Reference: [`docs/contracts.md`](docs/contracts.md) (data shapes), [`docs/connec
 - **Morning brief** before the open: yesterday, your limits, today's focus, scheduled reports with times (EIA, USDA, CFTC, Fed, CPI…), one journal question. In the dashboard and, if you like, on a Notion page for your phone.
 - **Dashboard** with win rate, profit factor, expectancy, drawdown, a P&L calendar, best setups, timing, a leak map of what mistakes cost you, and mood/sleep vs results. Prop/funded accounts also get daily-loss and trailing-drawdown gauges.
 - **Insights from your own journal**, each with the evidence and sample size behind it.
+- **A patient tutor** for your own rules, risk and numbers: say *"teach me"* and Claude asks one question at a time until it clicks. Uses [Jane Street's open-source tutor skill](https://github.com/janestreet/agent_skills) (MIT).
 - **Optional:** market events added to your calendar, quotes and news via Alpha Vantage.
 
 ## Works with
@@ -58,7 +59,7 @@ Your data stays on your computer and in your Notion. This public repo contains o
 | `dashboard.html`, `assets/` | Vanilla dashboard, works offline on `file://`. Chart.js vendored. |
 | `CLAUDE.md` | The operating manual her Claude follows. |
 | `scripts/doctor.py` | Setup progress and folder health; her Claude runs it first every session. |
-| `.claude/` | Claude Code slash commands (generated from `prompts/prompts.json`) and pre-approved script runs. |
+| `.claude/` | Claude Code slash commands (generated from `prompts/prompts.json`) and pre-approved script runs. `skills/socratic-tutor/` is an unchanged copy of Jane Street's skill (MIT, licence alongside); update it by copying the file again. |
 | `prompts/prompts.json` | Single source for every prompt; `node scripts/gen_prompts.mjs` writes `prompts/*.md`, and the wizard imports the JSON. |
 | `catalog/` | Researched connector/export catalog and market-event schedule. `node scripts/gen_connectors.mjs` writes `docs/connectors.md`. |
 | `scripts/` | `normalize_csv.py`, `build_data.py`, `make_sample.py` (stdlib Python 3.9+). |
